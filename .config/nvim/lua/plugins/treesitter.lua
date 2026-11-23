@@ -35,6 +35,7 @@ return {
       'vimdoc',
       'markdown',
       'markdown_inline',
+      'proto',
     }
 
     local config = require 'nvim-treesitter.config'
