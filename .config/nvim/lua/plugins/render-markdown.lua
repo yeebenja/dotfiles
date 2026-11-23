@@ -9,15 +9,16 @@ return {
     }
 
     local function set_render_markdown_highlight_group()
-      local normal = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
-      print(normal.bg)
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH1Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH2Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH3Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH4Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH5Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownH6Bg', { bg = normal.bg })
-      vim.api.nvim_set_hl(0, 'RenderMarkdownCode', { bg = normal.bg })
+      local normal_hl = vim.api.nvim_get_hl(0, { name = 'Normal', link = false })
+      local function_hl = vim.api.nvim_get_hl(0, { name = 'Function', link = false })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH1Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH2Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH3Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH4Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH5Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownH6Bg', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownCode', { bg = normal_hl.bg })
+      vim.api.nvim_set_hl(0, 'RenderMarkdownInlineHighlight', { fg = function_hl.fg })
     end
 
     vim.api.nvim_create_autocmd('ColorScheme', {
