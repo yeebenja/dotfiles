@@ -319,5 +319,10 @@ local themes = {
     lazy = true,
     priority = 1000,
   },
+  {
+    'dasupradyumna/midnight.nvim',
+    lazy = false,
+    priority = 1000,
+  },
 }
 return themes
