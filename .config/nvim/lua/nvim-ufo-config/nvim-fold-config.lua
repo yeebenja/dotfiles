@@ -38,8 +38,8 @@ local ftMap = {
   typescript = { 'treesitter', 'indent' }, -- TS
   typescriptreact = { 'treesitter', 'indent' }, -- TSX
 }
-require('ufo').setup {
 
+require('ufo').setup {
   fold_virt_text_handler = handler,
   open_fold_hl_timeout = 150,
   close_fold_kinds_for_ft = {
@@ -72,11 +72,44 @@ require('ufo').setup {
     -- refer to ./doc/example.lua for detail
   end,
 }
+
+-- ufo auto-closes `close_fold_kinds_for_ft` (imports, comments) on a buffer's
+-- first fold pass. When the buffer is visible in more than one window it does
+-- so on every later pass too, which re-folds whatever was opened by hand.
+-- Limit the auto-close to the first pass; later passes keep the window's
+-- current open/closed state.
+local manager = require 'ufo.fold.manager'
+local applyFoldRanges = manager.applyFoldRanges
+local noCloseKinds = { default = {} }
+
+function manager:applyFoldRanges(bufnr, ...)
+  local fb = self:get(bufnr)
+  if not (fb and fb.scanned) then
+    return applyFoldRanges(self, bufnr, ...)
+  end
+  local closeKindsMap = self.closeKindsMap
+  self.closeKindsMap = noCloseKinds
+  local ok, res = pcall(applyFoldRanges, self, bufnr, ...)
+  self.closeKindsMap = closeKindsMap
+  if not ok then
+    error(res, 0)
+  end
+  return res
+end
+
 -- keymaps for ufo
-vim.keymap.set('n', 'zR', function() require('ufo').openAllFolds() end, { desc = 'UFO: Open all folds' })
-vim.keymap.set('n', 'zM', function() require('ufo').closeAllFolds() end, { desc = 'UFO: Close all folds' })
-vim.keymap.set('n', 'zr', function() require('ufo').openFoldsExceptKinds() end)
-vim.keymap.set('n', 'zm', function() require('ufo').closeFoldsWith() end) -- closeAllFolds == closeFoldsWith(0)
+vim.keymap.set('n', 'zR', function()
+  require('ufo').openAllFolds()
+end, { desc = 'UFO: Open all folds' })
+vim.keymap.set('n', 'zM', function()
+  require('ufo').closeAllFolds()
+end, { desc = 'UFO: Close all folds' })
+vim.keymap.set('n', 'zr', function()
+  require('ufo').openFoldsExceptKinds()
+end)
+vim.keymap.set('n', 'zm', function()
+  require('ufo').closeFoldsWith()
+end) -- closeAllFolds == closeFoldsWith(0)
 vim.keymap.set('n', 'zK', function()
   local winid = require('ufo').peekFoldedLinesUnderCursor()
   if not winid then
