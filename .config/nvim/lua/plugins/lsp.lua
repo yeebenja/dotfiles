@@ -1,7 +1,4 @@
 -- Updated for nvim 0.12
-local ts_query_ls = require 'lsp.ts_query_ls'
-ts_query_ls.setup()
-
 return {
   {
     'williamboman/mason.nvim',
@@ -31,7 +28,6 @@ return {
           'css-lsp',
           'js-debug-adapter',
           'buf',
-          ts_query_ls.mason_package,
         },
       }
     end,
@@ -222,8 +218,6 @@ return {
       vim.lsp.config('buf_ls', {
         root_markers = { 'buf.work.yaml', 'buf.yaml', '.git' },
       })
-
-      ts_query_ls.enable()
 
       vim.lsp.enable {
         'clangd',
