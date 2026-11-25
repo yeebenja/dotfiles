@@ -25,8 +25,8 @@ return {
       return home
     end
 
-    -- jdtls itself needs Java 21+ to run. The shell's JAVA_HOME may point at an
-    -- older JDK (the launcher would then refuse to start), so pick one explicitly.
+    -- Run the server on Java 21 (matches this project's Gradle toolchain).
+    -- The shell's JAVA_HOME may point elsewhere, so pick one explicitly.
     local jdtls_java_home = java_home(21) or java_home(25)
 
     -- JDKs jdtls may use to compile/resolve projects, keyed by execution environment.
@@ -38,10 +38,15 @@ return {
       end
     end
 
-    -- Mason's bin dir is only on PATH inside nvim; use the absolute path when present.
-    local jdtls_bin = vim.fn.stdpath 'data' .. '/mason/bin/jdtls'
+    -- Mason's current jdtls requires Java 25 to run, so use a pinned 1.54.0
+    -- release that still works on Java 21. Fall back to Mason if it's missing.
+    local jdtls_pinned = vim.fn.stdpath 'data' .. '/jdtls-1.54.0/bin/jdtls'
+    local jdtls_bin = jdtls_pinned
     if vim.fn.executable(jdtls_bin) ~= 1 then
-      jdtls_bin = 'jdtls'
+      jdtls_bin = vim.fn.stdpath 'data' .. '/mason/bin/jdtls'
+      if vim.fn.executable(jdtls_bin) ~= 1 then
+        jdtls_bin = 'jdtls'
+      end
     end
 
     local function start_jdtls(bufnr)
