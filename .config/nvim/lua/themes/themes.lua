@@ -324,5 +324,25 @@ local themes = {
     lazy = false,
     priority = 1000,
   },
+  {
+    'davidosomething/vim-colors-meh',
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    'flrnd/lightdark.nvim',
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    'water-sucks/darkrose.nvim',
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    'zenbones-theme/zenbones.nvim',
+    lazy = false,
+    priority = 1000,
+  },
 }
 return themes
