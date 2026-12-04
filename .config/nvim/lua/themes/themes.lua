@@ -321,27 +321,27 @@ local themes = {
   },
   {
     'dasupradyumna/midnight.nvim',
-    lazy = false,
+    lazy = true,
     priority = 1000,
   },
   {
     'davidosomething/vim-colors-meh',
-    lazy = false,
+    lazy = true,
     priority = 1000,
   },
   {
     'flrnd/lightdark.nvim',
-    lazy = false,
+    lazy = true,
     priority = 1000,
   },
   {
     'water-sucks/darkrose.nvim',
-    lazy = false,
+    lazy = true,
     priority = 1000,
   },
   {
     'zenbones-theme/zenbones.nvim',
-    lazy = false,
+    lazy = true,
     priority = 1000,
   },
 }
