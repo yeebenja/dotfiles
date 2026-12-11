@@ -128,6 +128,12 @@ vim.keymap.set('n', '<leader>gB', function()
   Snacks.picker.git_branches {
     all = true,
     layout = 'vscode',
+    transform = function(item)
+      -- Match/rank by branch name (or commit for detached HEAD) instead of the full
+      -- `git branch -vvl` line, which includes commit/hash/message noise.
+      item.text = item.branch or item.commit or item.text
+      return item
+    end,
     format = function(item)
       return { { item.branch or item.text, 'SnacksPickerGitBranch' } }
     end,
