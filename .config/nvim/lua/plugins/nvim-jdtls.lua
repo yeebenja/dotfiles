@@ -49,6 +49,9 @@ return {
       end
     end
 
+    local bundles =
+      vim.fn.glob(vim.fn.stdpath 'data' .. '/mason/packages/java-debug-adapter/extension/server/com.microsoft.java.debug.plugin-*.jar', true, true)
+
     local function start_jdtls(bufnr)
       vim.bo[bufnr].shiftwidth = 4
       vim.bo[bufnr].tabstop = 4
@@ -102,6 +105,7 @@ return {
         capabilities = capabilities,
         init_options = {
           extendedClientCapabilities = jdtls.extendedClientCapabilities,
+          bundles = bundles,
         },
         settings = {
           java = {

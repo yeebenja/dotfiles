@@ -227,6 +227,17 @@ return {
         end,
       },
     }
+
+    dap.configurations.java = {
+      {
+        type = 'java',
+        request = 'attach',
+        name = 'Attach to JVM (localhost:5005)',
+        hostName = 'localhost',
+        port = 5005,
+      },
+    }
+
     dap.adapters['pwa-node'] = {
       type = 'server',
       host = 'localhost',

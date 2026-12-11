@@ -23,6 +23,7 @@ return {
           'isort',
           'black',
           'jdtls',
+          'java-debug-adapter',
           'yaml-language-server',
           'postgres-language-server',
           'css-lsp',
