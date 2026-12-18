@@ -33,7 +33,7 @@ return {
       GLRUCR = '',
     },
     format = {
-      timestamp = '%m-%d-%Y %H:%M:%S',
+      timestamp = '%Y-%m-%d %H:%M:%S %z" --date="format-local:%Y-%m-%d %H:%M:%S %z',
       fields = { 'hash', 'timestamp', 'author', 'branch_name', 'tag' },
     },
     hooks = {
