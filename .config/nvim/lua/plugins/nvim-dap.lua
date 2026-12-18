@@ -280,6 +280,15 @@ return {
       ensure_installed = {},
     }
 
+    local Canvas = getmetatable(require('dapui.render.canvas').new())
+    local set_prompt = Canvas.set_prompt
+    function Canvas:set_prompt(text, callback, opts)
+      if opts and type(opts.fill) == 'string' then
+        opts = vim.tbl_extend('force', opts, { fill = opts.fill:gsub('%s*\r?\n%s*', ' ') })
+      end
+      return set_prompt(self, text, callback, opts)
+    end
+
     -- Dap UI setup
     -- For more information, see |:help nvim-dap-ui|
     dapui.setup {
